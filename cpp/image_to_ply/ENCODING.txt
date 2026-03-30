@@ -1,0 +1,13 @@
+Depth PNG encoding (must match Python exporters)
+
+- 16-bit unsigned per channel; grayscale is replicated in BGR (all channels equal).
+- Linear map: depth_meters = z_near_m + (pixel / 65535.0) * (z_far_m - z_near_m).
+- Pixels with value 0 are treated as invalid (no point).
+- Intrinsics fx, fy, cx, cy in the sidecar JSON refer to the same image resolution as the PNG.
+- Back-projection (camera frame): x = (u - cx) * z / fx, y = (v - cy) * z / fy, z = z.
+  u,v are pixel coordinates; use pixel center (col + 0.5, row + 0.5) for consistency with calibration.
+
+Build (example with vcpkg toolchain):
+  cmake -S cpp/image_to_ply -B cpp/image_to_ply/build -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake
+  cmake --build cpp/image_to_ply/build --config Release
+  vcpkg install opencv pcl:x64-windows   (or your triplet)

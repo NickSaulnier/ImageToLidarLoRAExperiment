@@ -1,0 +1,15 @@
+# Pair builder + asset verification + CV synthetic pairs
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10.0
+pandas>=2.0
+transforms3d>=0.4
+
+# PandaSet devkit (not on PyPI): install with
+#   pip install "git+https://github.com/scaleapi/pandaset-devkit.git#subdirectory=python"
+
+# Optional: pyrender synthetic (GPU/display); headless alternative: cv_synthetic_pairs.py
+#   pip install pyrender trimesh PyOpenGL PyOpenGL_accelerate
+
+# Optional: Blender EXR post-process
+#   pip install OpenEXR

@@ -1,0 +1,9 @@
+FLUX.1 dev LoRA (FluxGym) — second pass
+
+1. Clone FluxGym (or your preferred FLUX LoRA trainer) and follow its GPU / license requirements.
+2. Same layout as Kohya: dataset/lora_pairs/10_pcscan/ with *_depth.png and *_depth.txt (train_data_dir = lora_pairs parent of 10_pcscan).
+   (or merge synthetic + PandaSet exports).
+3. Start with a lower learning rate than SDXL; FLUX often needs rank 16–64 depending on VRAM.
+4. Keep trigger token PC-SCAN-DATA in captions for consistency with SDXL LoRA.
+
+This repo does not vendor FluxGym; pin a known-good commit in your own environment.

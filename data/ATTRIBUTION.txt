@@ -1,0 +1,8 @@
+This repository includes metadata and (when fully downloaded) sensor data from PandaSet
+(https://pandaset.org/), provided by Scale AI, Inc. and Hesai Photonics Technology Co., Ltd.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), subject to the
+Dataset Terms of Use distributed with the data (see LICENSE.txt per sequence).
+
+When publishing models, figures, or derivatives, retain attribution as required by CC BY 4.0
+and the PandaSet terms.

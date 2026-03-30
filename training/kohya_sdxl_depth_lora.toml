@@ -1,0 +1,56 @@
+# Kohya sd-scripts / kohya_ss — SDXL LoRA for depth-coded scan targets (PC-SCAN-DATA).
+# train_data_dir = PARENT of Kohya subset dirs named "{repeats}_name" (e.g. .../lora_pairs/10_pcscan/).
+# Pair scripts write depth PNGs + .txt captions under 10_pcscan/.
+#
+# Install: https://github.com/kohya-ss/sd-scripts
+# Example:
+#   accelerate launch sdxl_train_network.py --config_file training/kohya_sdxl_depth_lora.toml
+#
+# Replace pretrained_model_name_or_path with your local SDXL base (fp16).
+
+[model_arguments]
+v2 = false
+v_parameterization = false
+pretrained_model_name_or_path = "./models/sd_xl_base_1.0.safetensors"
+
+[additional_network_arguments]
+no_metadata = false
+network_module = "networks.lora"
+network_dim = 64
+network_alpha = 32
+network_train_unet_only = true
+network_train_text_encoder_only = false
+
+[optimizer_arguments]
+optimizer_type = "AdamW8bit"
+learning_rate = 4e-4
+lr_scheduler = "cosine_with_restarts"
+lr_warmup_steps = 0
+lr_scheduler_num_cycles = 2
+
+[training_arguments]
+max_train_epochs = 12
+train_batch_size = 1
+seed = 42
+mixed_precision = "fp16"
+save_every_n_epochs = 2
+save_model_as = "safetensors"
+output_dir = "./output/lora_pcs_scan_sdxl"
+output_name = "pc_scan_data_sdxl_lora"
+logging_dir = "./logs/kohya_pcs_scan"
+
+[dataset_arguments]
+train_data_dir = "./dataset/lora_pairs"
+resolution = "1024,1024"
+enable_bucket = false
+caption_extension = ".txt"
+
+[saving_arguments]
+save_precision = "fp16"
+
+[sample_prompt_arguments]
+sample_every_n_epochs = 2
+sample_sampler = "euler_a"
+sample_prompts = [
+  "PC-SCAN-DATA, forward-facing pinhole view, depth-coded LiDAR range image projected to camera, normalized depth 2.0m–25.0m, automotive scene, high point density.",
+]

@@ -1,0 +1,41 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Large / downloaded data (PandaSet sequences, etc.)
+data/*
+!data/ATTRIBUTION.txt
+
+# Generated training data & outputs (rebuild with tools/)
+dataset/
+synthetic_blender_out/
+
+# C++ build trees
+cpp/**/build/
+cpp/**/out/
+CMakeUserPresets.json
+
+# IDE / OS
+.vs/
+.idea/
+*.user
+.DS_Store
+Thumbs.db
+
+# Logs & local debug
+*.log
+debug-*.log
+
+# Weights & checkpoints (never commit)
+*.safetensors
+*.ckpt
+*.pt
+*.bin
